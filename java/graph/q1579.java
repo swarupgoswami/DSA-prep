@@ -1,17 +1,15 @@
 
 package graph;
 
-import java.util.*;
-
 public class q1579 {
 
     static int[] parentAlice;
-    static int[] rankAlice;
+    static int[] aliceHeight;
 
     static int[] parentBob;
-    static int[] rankBob;
+    static int[] bobHeight;
 
-    // Find for Alice
+
     public static int findAlice(int x) {
 
         if (parentAlice[x] != x) {
@@ -21,7 +19,6 @@ public class q1579 {
         return parentAlice[x];
     }
 
-    // Find for Bob
     public static int findBob(int x) {
 
         if (parentBob[x] != x) {
@@ -31,7 +28,7 @@ public class q1579 {
         return parentBob[x];
     }
 
-    // Union by Rank for Alice
+
     public static boolean unionAlice(int u, int v) {
 
         int pu = findAlice(u);
@@ -41,24 +38,24 @@ public class q1579 {
             return false;
         }
 
-        if (rankAlice[pu] < rankAlice[pv]) {
+        if (aliceHeight[pu] < aliceHeight[pv]) {
 
             parentAlice[pu] = pv;
 
-        } else if (rankAlice[pu] > rankAlice[pv]) {
+        } else if (aliceHeight[pu] > aliceHeight[pv]) {
 
             parentAlice[pv] = pu;
 
         } else {
 
             parentAlice[pv] = pu;
-            rankAlice[pu]++;
+            aliceHeight[pu]++;
         }
 
         return true;
     }
 
-    // Union by Rank for Bob
+ 
     public static boolean unionBob(int u, int v) {
 
         int pu = findBob(u);
@@ -68,18 +65,18 @@ public class q1579 {
             return false;
         }
 
-        if (rankBob[pu] < rankBob[pv]) {
+        if (bobHeight[pu] < bobHeight[pv]) {
 
             parentBob[pu] = pv;
 
-        } else if (rankBob[pu] > rankBob[pv]) {
+        } else if (bobHeight[pu] > bobHeight[pv]) {
 
             parentBob[pv] = pu;
 
         } else {
 
             parentBob[pv] = pu;
-            rankBob[pu]++;
+            bobHeight[pu]++;
         }
 
         return true;
@@ -88,24 +85,22 @@ public class q1579 {
     public static int maxNumEdgesToRemove(int n, int[][] edges) {
 
         parentAlice = new int[n + 1];
-        rankAlice = new int[n + 1];
+        aliceHeight = new int[n + 1];
 
         parentBob = new int[n + 1];
-        rankBob = new int[n + 1];
+        bobHeight = new int[n + 1];
 
-        // Initialize both DSUs
         for (int i = 1; i <= n; i++) {
 
             parentAlice[i] = i;
-            rankAlice[i] = 0;
+            aliceHeight[i] = 0;
 
             parentBob[i] = i;
-            rankBob[i] = 0;
+            bobHeight[i] = 0;
         }
 
         int usedEdges = 0;
 
-        // STEP 1: Process common edges (Type 3)
         for (int[] edge : edges) {
 
             int type = edge[0];
@@ -117,15 +112,13 @@ public class q1579 {
                 boolean alice = unionAlice(u, v);
                 boolean bob = unionBob(u, v);
 
-                // Common edge is useful if it connects
-                // components for both Alice and Bob
                 if (alice || bob) {
                     usedEdges++;
                 }
             }
         }
 
-      
+     
         for (int[] edge : edges) {
 
             int type = edge[0];
@@ -140,7 +133,7 @@ public class q1579 {
             }
         }
 
-       
+   
         for (int[] edge : edges) {
 
             int type = edge[0];
@@ -155,7 +148,6 @@ public class q1579 {
             }
         }
 
-       
         int rootAlice = findAlice(1);
         int rootBob = findBob(1);
 
@@ -168,7 +160,7 @@ public class q1579 {
             }
         }
 
-    
+ 
         return edges.length - usedEdges;
     }
 
@@ -185,8 +177,8 @@ public class q1579 {
             {2, 3, 4}
         };
 
-        int result = maxNumEdgesToRemove(n, edges);
+        int ans = maxNumEdgesToRemove(n, edges);
 
-        System.out.println("Maximum removable edges: " + result);
+        System.out.println("Maximum removable edges: " + ans);
     }
 }

@@ -1,14 +1,12 @@
 
 package graph;
 
-import java.util.*;
-
 public class q684 {
 
     static int[] parent;
-    static int[] rank;
+    static int[] height;
 
-
+    
     public static int find(int x) {
 
         if (parent[x] != x) {
@@ -24,26 +22,23 @@ public class q684 {
         int pu = find(u);
         int pv = find(v);
 
-     
+      
         if (pu == pv) {
             return false;
         }
 
-       
-        if (rank[pu] < rank[pv]) {
+        if (height[pu] < height[pv]) {
 
             parent[pu] = pv;
 
-        } 
-        else if (rank[pu] > rank[pv]) {
+        } else if (height[pu] > height[pv]) {
 
             parent[pv] = pu;
 
-        } 
-        else {
+        } else {
 
             parent[pv] = pu;
-            rank[pu]++;
+            height[pu]++;
         }
 
         return true;
@@ -51,7 +46,7 @@ public class q684 {
 
     public static void main(String[] args) {
 
-    
+       
         int[][] edges = {
             {1, 2},
             {1, 3},
@@ -61,16 +56,16 @@ public class q684 {
         int n = 3;
 
         parent = new int[n + 1];
-        rank = new int[n + 1];
+        height = new int[n + 1];
 
-      
+
         for (int i = 1; i <= n; i++) {
 
             parent[i] = i;
-            rank[i] = 0;
+            height[i] = 0;
         }
 
-       
+      
         for (int[] edge : edges) {
 
             int u = edge[0];

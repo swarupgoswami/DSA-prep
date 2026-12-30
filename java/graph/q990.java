@@ -4,7 +4,7 @@ package graph;
 public class q990 {
 
     static int[] parent;
-    static int[] rank;
+    static int[] height;
 
    
     public static int find(int x) {
@@ -25,12 +25,12 @@ public class q990 {
             return;
         }
 
-        if (rank[pu] < rank[pv]) {
+        if (height[pu] < height[pv]) {
 
             parent[pu] = pv;
 
         } 
-        else if (rank[pu] > rank[pv]) {
+        else if (height[pu] > height[pv]) {
 
             parent[pv] = pu;
 
@@ -38,20 +38,20 @@ public class q990 {
         else {
 
             parent[pv] = pu;
-            rank[pu]++;
+            height[pu]++;
         }
     }
 
     public static boolean equationsPossible(String[] equations) {
 
         parent = new int[26];
-        rank = new int[26];
+        height = new int[26];
 
        
         for (int i = 0; i < 26; i++) {
 
             parent[i] = i;
-            rank[i] = 0;
+            height[i] = 0;
         }
 
         
